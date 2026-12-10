@@ -133,7 +133,11 @@ public class GlycanRendererAWT extends AbstractGlycanRenderer {
 	protected void displayLegend(Paintable paintable, Glycan structure, boolean show_redend, BBoxManager bboxManager) {
 		Graphics2D g2d = paintable.getGraphics2D();
 		Rectangle structure_all_bbox = bboxManager.getComplete(structure.getRoot(show_redend));
-		
+		// Avoid legend if structure is empty (e.g. composition)
+		if (structure_all_bbox == null) {
+			return;
+		}
+
 		g2d.setColor(Color.black);
 		g2d.setFont(new Font(theGraphicOptions.MASS_TEXT_FONT_FACE, Font.PLAIN, 10));
 		

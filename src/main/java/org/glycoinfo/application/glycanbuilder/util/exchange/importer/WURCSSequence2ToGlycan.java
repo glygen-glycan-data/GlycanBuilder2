@@ -34,6 +34,10 @@ public class WURCSSequence2ToGlycan {
 		return this.glycan;
 	}
 
+	public java.util.Collection<Residue> getGRESResidues() {
+		return this.gres2residue.values();
+	}
+
 	public void start(WURCSFactory _wf, MassOptions _massOpt) throws Exception {
 		WURCSSequence2 wSeq2 = _wf.getSequence();
 		WURCSArray wArray = _wf.getArray();

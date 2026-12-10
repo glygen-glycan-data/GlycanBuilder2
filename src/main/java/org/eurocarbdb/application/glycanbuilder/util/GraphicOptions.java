@@ -250,6 +250,14 @@ public class GraphicOptions {
 	private boolean SAVE_SPECTRA=SAVE_SPECTRA_DEFAULT;
 	public boolean SAVE_SPECTRA_CUSTOM = SAVE_SPECTRA_DEFAULT;
 
+	/**
+	 * When true, Fuc residues with unknown linkage positions are oriented
+	 * by child insertion order (-90 before a non-Fuc sibling, +90 after).
+	 * When false, Fuc orientation is determined solely by the glycosidic link
+	 * (original behavior).
+	 */
+	public boolean FUC_UPRIGHT = true;
+
 	// methods
 
 	/**
@@ -530,6 +538,7 @@ public class GraphicOptions {
 
 		config.put("GraphicOptions", "theme", THEME);
 		config.put("GraphicOptions", "save_spectra", SAVE_SPECTRA_CUSTOM);
+		config.put("GraphicOptions", "fuc_upright", FUC_UPRIGHT);
 	}
 
 	/**
@@ -586,6 +595,7 @@ public class GraphicOptions {
 				"mass_text_font_face_custom", MASS_TEXT_FONT_FACE_CUSTOM);
 		THEME = config.get("GraphicOptions", "theme", THEME);
 		SAVE_SPECTRA_CUSTOM=config.get("GraphicOptions", "save_spectra", true);
+		FUC_UPRIGHT = config.get("GraphicOptions", "fuc_upright", FUC_UPRIGHT);
 	}
 
 	/**
@@ -661,6 +671,7 @@ public class GraphicOptions {
 		this.THEME = other.THEME;
 		
 		this.SAVE_SPECTRA_CUSTOM=other.SAVE_SPECTRA_CUSTOM;
+		this.FUC_UPRIGHT = other.FUC_UPRIGHT;
 	}
 
 }

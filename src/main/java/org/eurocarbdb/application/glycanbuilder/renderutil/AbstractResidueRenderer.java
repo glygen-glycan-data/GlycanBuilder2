@@ -722,7 +722,8 @@ public abstract class AbstractResidueRenderer implements ResidueRenderer{
     		// The SNFG's triangle always points up: its symbols are not to be rotated, so neither the
     		// direction the structure grows in nor the direction of the residue's own bond may turn it.
     		// The other notations keep pointing it along the bond, as they always have.
-    		if(this.theGraphicOptions.NOTATION.equals(GraphicOptions.NOTATION_SNFG))
+    		// FUC_UPRIGHT can disable the upright behavior to restore bond-oriented triangles.
+    		if(this.theGraphicOptions.NOTATION.equals(GraphicOptions.NOTATION_SNFG) && this.theGraphicOptions.FUC_UPRIGHT)
     			return createUpTriangle(x,y,w,h);
     		return createTriangle(angle(pp,ps),x,y,w,h);
     	}

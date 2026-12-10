@@ -87,8 +87,8 @@ class SVGGlycanRenderer extends GlycanRendererAWT {
         paintBracket(g2d, structure, selected_residues, selected_linkages, null, posManager, bboxManager);
 
         if(theGraphicOptions.NOTATION.equals(GraphicOptions.NOTATION_SNFG)) {
-            g2d.addGroup("legend", structure, null);
-            displayLegend(new DefaultPaintable(g2d), structure, show_redend, bboxManager);
+            // g2d.addGroup("legend", structure, null);
+            // displayLegend(new DefaultPaintable(g2d), structure, show_redend, bboxManager);
         }
         if (show_mass) {
             g2d.addGroup("m", structure, null);

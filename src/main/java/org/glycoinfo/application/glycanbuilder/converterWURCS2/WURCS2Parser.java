@@ -54,9 +54,13 @@ public class WURCS2Parser implements GlycanParser{
 				throw new WURCSToGlycanException("Could not parse", e);
 			}
 		}
+		String countSection = str.substring(str.indexOf('/') + 1, str.indexOf('/', str.indexOf('/') + 1));
+		String[] wuCounts = countSection.split(",");
+		int numResidues = Integer.parseInt(wuCounts[1]);
+
 		Glycan glycan;
+		WURCSSequence2ToGlycan seq22glycan = new WURCSSequence2ToGlycan();
 		try {
-			WURCSSequence2ToGlycan seq22glycan = new WURCSSequence2ToGlycan();
 			seq22glycan.start(wf, mass_opt);
 			glycan = seq22glycan.getGlycan();
 		} catch (WURCSToGlycanException ex) {
@@ -70,6 +74,13 @@ public class WURCS2Parser implements GlycanParser{
 		}
 		refuseCycles(glycan.getRoot(), java.util.Collections.newSetFromMap(
 				new java.util.IdentityHashMap<Residue, Boolean>()));
+		java.util.Set<Residue> treeResidues = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+		glycan.getAllResidues().forEach(treeResidues::add);
+		int monos = (int) seq22glycan.getGRESResidues().stream()
+				.filter(treeResidues::contains)
+				.count();
+		if (monos != numResidues)
+			throw new WURCSToGlycanException("Could not convert to a structure");
 		return glycan;
 
 		//WURCSImporter wi = new WURCSImporter();

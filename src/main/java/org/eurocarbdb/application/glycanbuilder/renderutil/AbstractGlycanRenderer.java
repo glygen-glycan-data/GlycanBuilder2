@@ -541,13 +541,13 @@ public abstract class AbstractGlycanRenderer implements GlycanRenderer{
 			// When all sibling linkages have unknown positions and this Fuc gets the
 			// ambiguous two-position fallback, resolve it by insertion order:
 			// Fuc before any non-Fuc sibling → -90; Fuc after all non-Fuc siblings → +90.
-			if (allUncertainPositions && matching_child.getTypeName().contains("Fuc") && placement.getPositions().length > 1) {
+			if (allUncertainPositions && isFucOrXyl(matching_child) && placement.getPositions().length > 1) {
 				int idx = orderedChildren.indexOf(child);
 				boolean nonFucFollows = false;
 				for (int j = idx + 1; j < orderedChildren.size(); j++) {
 					Residue after = orderedChildren.get(j);
 					Residue afterMatching = (after.getCleavedResidue() != null) ? after.getCleavedResidue() : after;
-					if (!afterMatching.getTypeName().contains("Fuc")) {
+					if (!isFucOrXyl(afterMatching)) {
 						nonFucFollows = true;
 						break;
 					}
@@ -577,6 +577,11 @@ public abstract class AbstractGlycanRenderer implements GlycanRenderer{
 			Residue child_turning_point = (child_orientation.equals(orientation)) ? turning_point : child;
 			assignPosition(child, child_placement.isSticky(), child_orientation, child_turning_point, posManager);
 		}
+	}
+
+	private static boolean isFucOrXyl(Residue r) {
+		String name = r.getTypeName();
+		return name.contains("Fuc") || name.contains("Xyl");
 	}
 
 	// ----------------

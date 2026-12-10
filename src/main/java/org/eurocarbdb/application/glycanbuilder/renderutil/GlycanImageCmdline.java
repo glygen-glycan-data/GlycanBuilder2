@@ -284,6 +284,11 @@ public class GlycanImageCmdline
 				i += 1;
 				continue;
 			}
+			if (args[i].equals("fucupright") && args.length > (i+1)) {
+				t_gwb.getGraphicOptions().FUC_UPRIGHT = Boolean.parseBoolean(args[i+1]);
+				i += 1;
+				continue;
+			}
 			if (args[i].equals("idprefix_from_filename") && args.length > (i+1)) {
 				idprefix_from_filename = Boolean.parseBoolean(args[i+1]);
 				i += 1;
